@@ -1,0 +1,25 @@
+# Docker Compose for HFT service: local run and CI-style builds.
+# Plan: CI/CD with Docker and Kubernetes across AWS and GCP.
+
+services:
+  cpu-hft:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cpu-hft:latest
+    # Default: run the binary. Override for tests or one-off commands.
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '2'
+    #       memory: 1G
+
+  # Optional: build-only service for CI (e.g. build and export artifact)
+  cpu-hft-build:
+    image: cpu-hft:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles:
+      - build
+    command: ["/usr/local/bin/cpu-hft"]

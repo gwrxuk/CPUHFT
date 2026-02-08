@@ -1,0 +1,30 @@
+# Build output and local artifacts
+/target
+**/*.rs.bk
+
+# Version control and IDE
+.git
+.gitignore
+.cursor
+.vscode
+*.swp
+*.swo
+
+# Docs and planning (not needed in image)
+*.md
+plan.txt
+
+# Docker files (avoid recursive copy)
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Tests and CI config (build context only; image stays minimal)
+tests
+.github
+.gitlab-ci.yml
+
+# Env and secrets (never bake into image)
+.env
+.env.*
+*.pem
